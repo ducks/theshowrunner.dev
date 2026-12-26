@@ -1,0 +1,11 @@
+/public/fonts/
+*.woff2
+*.woff
+*.otf
+*.ttf
+*.zip
+/.venv/
+/.local/
+__pycache__/
+/result
+/_site/

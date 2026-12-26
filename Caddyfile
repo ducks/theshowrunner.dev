@@ -1,0 +1,22 @@
+{
+	admin off
+	auto_https off
+	persist_config off
+}
+
+http://localhost:{$PORT:8080}, http://127.0.0.1:{$PORT:8080}, http://[::1]:{$PORT:8080} {
+	bind 127.0.0.1 ::1
+
+	# The forge checks the browser's origin. Keep its cookies on localhost.
+	@floor path /cutting-floor /cutting-floor/*
+	handle @floor {
+		@numeric not host localhost
+		redir @numeric http://localhost:{$PORT:8080}{uri} 307
+		reverse_proxy {$FLOOR_UPSTREAM:127.0.0.1:3070}
+	}
+
+	handle {
+		root * public
+		file_server
+	}
+}

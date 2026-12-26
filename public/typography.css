@@ -1,0 +1,45 @@
+@font-face {
+  font-family: Cartridge;
+  src: url("/fonts/Cartridge-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+body :is(h1, h2, h3, h4, h5, h6):not(.wordmark) {
+  font-family: Cartridge, Arial, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+header nav a {
+  font-size: clamp(16px, 1.35vw, 19px);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  white-space: nowrap;
+}
+header .id {
+  font-size: clamp(20px, 1.6vw, 24px);
+}
+header #theme {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+@media (max-width: 600px) {
+  header {
+    height: auto;
+    flex-wrap: wrap;
+    row-gap: 6px;
+    padding: 14px 0;
+  }
+  header nav {
+    width: 100%;
+    gap: 8px;
+  }
+}
+
+.title .show-title {
+  font-size: 8.1vw;
+}

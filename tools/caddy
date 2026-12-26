@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+if command -v caddy >/dev/null; then
+  exec caddy "$@"
+fi
+# Use the same pinned Caddy as the development shell without importing site files.
+pkg=$(nix-build --no-out-link -E '
+  let pin = (builtins.fromJSON (builtins.readFile ./flake.lock)).nodes.nixpkgs.locked;
+  in (import (builtins.fetchTarball { inherit (pin) url; sha256 = pin.narHash; }) {}).caddy')
+exec "$pkg/bin/caddy" "$@"
