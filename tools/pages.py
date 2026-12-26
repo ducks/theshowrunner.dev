@@ -13,14 +13,7 @@ for name in ("favicon.svg", "room.webp", "site.css", "site.js", "typography.css"
 forge = os.environ["FORGE_URL"].rstrip("/") + "/"
 for name in ("index.html", "series/index.html"):
     html = Path("public", name).read_text()
-    html = html.replace('href="/cutting-floor/"', f'href="{forge}"')
-    # The issue exists only in the local demo until the studio goes live.
-    if name == "series/index.html":
-        start = html.index('<a class="issue"')
-        end = html.index("</a", start)
-        html = html[:start] + f'<a class="issue" href="{forge}">Explore The Cutting Floor ↗' + html[end:]
-    if 'href="/cutting-floor/' in html:
-        raise ValueError(f"Unmapped local forge link in {name}")
+    html = html.replace('href="/cutting-floor/', f'href="{forge}')
     target = site / name
     target.parent.mkdir(exist_ok=True)
     target.write_text(html)

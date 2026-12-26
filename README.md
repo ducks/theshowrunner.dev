@@ -78,8 +78,8 @@ GitHub Pages serves https://theshowrunner.dev/ from the artifact built on
 pushes to main. Configure Pages to use GitHub Actions, set the custom domain
 to theshowrunner.dev and enable HTTPS after certificate issuance. The Caddyfile
 is only for local previews. Pond serves https://cutting-floor.theshowrunner.dev/
-separately. The workflow sets FORGE_URL for the production links. Until Moist
-is public, the series link goes to the forge index instead of a local issue.
+separately. The workflow sets FORGE_URL for the production links. The series page links
+to issue #1 in the public Moist studio.
 
 Provision the licensed webfont from a trusted machine with GitHub CLI.
 
