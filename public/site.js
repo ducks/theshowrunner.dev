@@ -41,3 +41,32 @@ if (dialog && read) {
     .addEventListener("click", () => dialog.close());
   dialog.addEventListener("close", () => read.focus({ preventScroll: true }));
 }
+
+const swap = document.querySelector("#swap");
+if (swap) {
+  const beats = document.querySelector("#beats");
+  const result = document.querySelector("#result");
+  const warning = result.textContent;
+  swap.addEventListener("click", () => {
+    beats.append(beats.firstElementChild);
+    const passed = result.classList.toggle("ok");
+    result.textContent = passed
+      ? "Passed. Jules reads the email before mentioning the new time."
+      : warning;
+  });
+}
+
+const copy = document.querySelector("#copy");
+if (copy) {
+  const commands = document.querySelector("#commands");
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(commands.textContent);
+      copy.textContent = "Copied";
+    } catch {
+      commands.focus();
+      window.getSelection().selectAllChildren(commands);
+      copy.textContent = "Selected — copy manually";
+    }
+  });
+}

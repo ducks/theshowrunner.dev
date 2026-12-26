@@ -1,0 +1,73 @@
+<div class="title">
+  <h1 class="wordmark">SHOWRUNNER</h1>
+  <div class="meta">
+    <span>Narrative engine　 /　 Rust</span>
+    <span> <i class="dot"> </i>Open source</span>
+  </div>
+</div>
+<main class="engine">
+  <section class="split">
+    <div>
+      <h2>Stories as code.<br />Reproducible fiction.</h2>
+      <p>
+        Showrunner is a narrative compiler for writers and developers. Track who
+        knows what, catch continuity errors, and compare two versions of a story
+        scene by scene.
+      </p>
+      <div class="actions">
+        <a class="primary" href="#start">Get started ↓</a>
+        <a href="https://github.com/ducks/showrunner">View source ↗</a>
+      </div>
+    </div>
+    <div class="example">
+      <div class="flex label">
+        <span>Continuity check</span>
+        <span>Interactive example</span>
+      </div>
+      <div id="beats">
+        <div class="beat">
+          <span>Jules</span>“They moved the demo to three.”
+        </div>
+        <div class="beat">
+          <span>Inbox</span>Jules receives the new schedule.
+        </div>
+      </div>
+      <div id="result" aria-live="polite">
+        Jules knows the new time one scene too early.
+      </div>
+      <button id="swap">⇅　Swap scenes</button>
+    </div>
+  </section>
+  <section class="shelf">
+    <div class="flex">
+      <h2>Made with Showrunner</h2>
+      <a href="/shows/">All shows →</a>
+    </div>
+    <div class="cards mini">{cards}</div>
+  </section>
+  <section class="split" id="start">
+    <div>
+      <h2>Run it locally.</h2>
+      <p>
+        Start a project with the Rust CLI. Edit the generated Series.toml, then
+        check the story and build the offline HTML edition.
+      </p>
+      <a href="https://github.com/ducks/showrunner#readme"
+        >Read the documentation ↗</a
+      >
+    </div>
+    <div class="example">
+      <div class="flex label">
+        Shell <button id="copy" aria-live="polite">Copy commands</button>
+      </div>
+      <pre id="commands" tabindex="0">
+git clone https://github.com/ducks/showrunner
+cd showrunner
+cargo install --locked --path crates/showrunner
+showrunner init ../my-series
+cd ../my-series
+showrunner check
+showrunner build</pre>
+    </div>
+  </section>
+</main>

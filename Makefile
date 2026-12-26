@@ -6,10 +6,13 @@ PYTHON ?= python3
 PORT ?= 8080
 FLOOR_UPSTREAM ?= 127.0.0.1:3070
 export PORT FLOOR_UPSTREAM CADDY
-.PHONY: preview check font
-preview:
+.DEFAULT_GOAL := preview
+.PHONY: render preview check font
+render:
+	$(PYTHON) tools/render.py
+preview: render
 	$(CADDY) run --config Caddyfile
-check:
+check: render
 	$(CADDY) validate --config Caddyfile
 	$(PYTHON) tests/browser.py
 font:

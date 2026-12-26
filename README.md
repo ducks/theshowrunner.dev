@@ -1,21 +1,33 @@
 # Showrunner
 
-Static homepage for Testing in Production at https://theshowrunner.dev/.
-The page uses the supplied office photograph, Moist waves, text wordmark
-and teaser text from Showrunner Landing revision 9491d14. The screenplay in
-the dialog is the landing page cut. Keep editorial sources in the production
-repository.
+https://theshowrunner.dev/ introduces the Rust narrative engine. The catalog
+at /shows/ links to four fictional productions. The local scene swap illustrates
+a knowledge prerequisite without invoking the compiler. Testing in Production
+has the office photograph and the public landing-page cut of The Party.
+Keep editorial sources in the production repository.
+
+## Site structure
+
+Edit shows.json for show order, stage, studio, description and forge project.
+Add a corresponding templates/covers/SLUG.svg for each new show. Only include
+public projects. The default template is templates/show.html. The optional
+feature field selects a custom detail template such as pilot.html. The old
+/series/ address redirects to /shows/testing-in-production/.
+
+Run make render after changing the templates or collection. Python generates
+public/index.html and public/shows/ for preview. Do not edit those outputs.
+Pages renders a fresh catalog into its staging directory on every build.
 
 ## Local preview
 
-Use Make and Caddy 2, or Make and Nix. tools/caddy finds Caddy on PATH or builds
+Use Python 3, Make and Caddy 2, or enter nix develop. tools/caddy finds Caddy on PATH or builds
 the pinned package with Nix. No JavaScript build step is required.
 
     make font CARTRIDGE=../fonts/Cartridge.zip
     make preview
 
 Open http://localhost:8080/ or try /?theme=light and /?theme=dark.
-The series has its own page at http://localhost:8080/series/.
+The catalog is at http://localhost:8080/shows/.
 A query parameter overrides the saved selection for this visit. The button
 saves the preference and removes that override. Dark is the initial theme.
 Override PORT or FLOOR_UPSTREAM in make if necessary.
@@ -78,8 +90,8 @@ GitHub Pages serves https://theshowrunner.dev/ from the artifact built on
 pushes to main. Configure Pages to use GitHub Actions, set the custom domain
 to theshowrunner.dev and enable HTTPS after certificate issuance. The Caddyfile
 is only for local previews. Pond serves https://cutting-floor.theshowrunner.dev/
-separately. The workflow sets FORGE_URL for the production links. The series page links
-to issue #1 in the public Moist studio.
+separately. The workflow sets FORGE_URL for the production links. Testing in Production uses
+moist/showrunner on the forge and links directly to its founding issue.
 
 Provision the licensed webfont from a trusted machine with GitHub CLI.
 

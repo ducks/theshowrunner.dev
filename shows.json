@@ -1,0 +1,35 @@
+[
+  {
+    "slug": "testing-in-production",
+    "title": "Testing in Production",
+    "status": "In production",
+    "description": "Five developers have six hours to make a television pilot. The only cast they can get is themselves.",
+    "studio": "Moist",
+    "project": "moist/showrunner",
+    "feature": "pilot.html"
+  },
+  {
+    "slug": "public-comment",
+    "title": "Public Comment",
+    "status": "Pilot",
+    "description": "Placeville has one evening to approve a roundabout. Everyone has prepared remarks.",
+    "studio": "Moist",
+    "project": "moist/public-comment"
+  },
+  {
+    "slug": "anywhere-but-here",
+    "title": "Anywhere But Here",
+    "status": "Development",
+    "description": "The night shift at Placeville Municipal Airport tries to get the last flight out before the morning crew arrives.",
+    "studio": "Moist",
+    "project": "moist/anywhere-but-here"
+  },
+  {
+    "slug": "landfill-intelligence",
+    "title": "Landfill Intelligence",
+    "status": "Archived",
+    "description": "At a municipal recycling yard, a computer keeps clocking in after the night crew unplugs it.",
+    "studio": "Moist",
+    "project": "moist/landfill-intelligence"
+  }
+]

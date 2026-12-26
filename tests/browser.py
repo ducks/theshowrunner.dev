@@ -1,5 +1,6 @@
 """Run with make check. Set CHECK_FLOOR=1 to require a real prefixed forge."""
 
+import json
 import os
 import shutil
 import socket
@@ -64,22 +65,65 @@ def check_page(page, url, width, height, theme):
         parseFloat(getComputedStyle(document.querySelector('nav a')).fontSize) >= 16 &&
         [...document.querySelectorAll('h1,h2,h3,h4,h5,h6')].every(h=>getComputedStyle(h).fontFamily.startsWith('Cartridge')) &&
         box('.meta span:first-child').right < box('.meta span:last-child').left &&
-        document.images[0].naturalWidth===1942 &&
-        getComputedStyle(document.images[0]).filter==='none';
+        document.images.length===0;
     }"""), (width, theme)
     page.screenshot(path=shots / f"{width}-{theme}.png", full_page=True)
     page.locator("#theme").evaluate(
         "(el, theme)=>localStorage.setItem('showrunner-appearance',theme)", theme
     )
-    page.get_by_role("link", name="The series").focus()
-    page.keyboard.press("Enter")
-    expect(page).to_have_url(url + "/series/")
-    assert page.reload().ok
-    expect(page.locator("h1")).to_contain_text("Production")
-    expect(page.locator("html")).to_have_attribute("data-theme", theme)
-    page.evaluate("document.fonts.ready")
-    assert page.evaluate("document.documentElement.scrollWidth===innerWidth")
-    page.screenshot(path=shots / f"series-{width}-{theme}.png", full_page=True)
+    swap = page.locator("#swap")
+    swap.press("Enter")
+    expect(page.locator("#result")).to_contain_text("Passed.")
+    expect(page.locator(".beat").first).to_contain_text("Inbox")
+    swap.press("Space")
+    expect(page.locator("#result")).to_contain_text("too early")
+    expect(page.locator(".beat").first).to_contain_text("Jules")
+    page.locator("#copy").click()
+    expect(page.locator("#copy")).to_have_text("Copied")
+    assert (
+        page.evaluate("navigator.clipboard.readText()")
+        == page.locator("#commands").text_content()
+    )
+    shows = json.loads(Path("shows.json").read_text())
+    paths = [f"/shows/{show['slug']}/" for show in shows]
+
+    def links():
+        return page.locator(".card").evaluate_all(
+            "els=>els.map(e=>e.getAttribute('href'))"
+        )
+
+    assert links() == paths
+    page.locator("nav a").first.press("Enter")
+    expect(page).to_have_url(url + "/shows/")
+    expect(page.locator("h1")).to_have_text("Made with Showrunner")
+    assert links() == paths
+
+    def snapshot(name):
+        page.evaluate("document.fonts.ready")
+        assert page.evaluate("document.documentElement.scrollWidth===innerWidth"), (
+            width,
+            name,
+        )
+        expect(page.locator("html")).to_have_attribute("data-theme", theme)
+        page.screenshot(path=shots / f"{name}-{width}-{theme}.png", full_page=True)
+
+    snapshot("shows")
+    for index in reversed(range(len(shows))):
+        show = shows[index]
+        page.locator(".card").nth(index).click()
+        expect(page).to_have_url(url + paths[index])
+        assert page.reload().ok
+        expect(page.locator("h1")).to_have_text(show["title"])
+        project = "/cutting-floor/" + show["project"]
+        expect(page.locator(f'main a[href="{project}"]')).to_have_count(1)
+        snapshot(show["slug"])
+        if index:
+            page.go_back()
+            expect(page).to_have_url(url + "/shows/")
+    assert page.locator("figure img").evaluate(
+        "img=>img.naturalWidth===1942 && getComputedStyle(img).filter==='none'"
+    )
+    expect(page.locator("dialog")).to_contain_text("TESTING IN PRODUCTION")
     page.get_by_role("button", name="Read the teaser").focus()
     page.keyboard.press("Enter")
     read = page.locator("#read")
@@ -97,6 +141,8 @@ def check_page(page, url, width, height, theme):
     assert dialog.evaluate("d=>d.scrollTop===0")
     dialog.locator("button").click()
     expect(read).to_be_focused()
+    page.locator(".id").click()
+    expect(page).to_have_url(url + "/")
     print(width, theme, "layout and keyboard passed")
 
 
@@ -117,7 +163,8 @@ with server() as url, sync_playwright() as pw:
         page.reload()
         expect(page.locator("main article, #read")).to_have_count(0)
         expect(page.locator("footer")).to_be_visible()
-        assert page.locator("figure img").evaluate("img => img.naturalWidth === 1942")
+        expect(page.locator(".mini .card")).to_have_count(4)
+    page.context.grant_permissions(["clipboard-read", "clipboard-write"], origin=url)
     page.goto(url)
     expect(page.locator("html")).to_have_attribute("data-theme", "dark")
     page.locator("#theme").click()
@@ -131,6 +178,9 @@ with server() as url, sync_playwright() as pw:
     assert "theme=" not in page.url
     page.reload()
     expect(page.locator("html")).to_have_attribute("data-theme", "dark")
+    page.goto(url + "/series/")
+    expect(page).to_have_url(url + "/shows/testing-in-production/")
+    page.goto(url)
     assert not errors, errors
 
     fallback = browser.new_page()
@@ -143,6 +193,9 @@ with server() as url, sync_playwright() as pw:
     expect(fallback.locator("h1")).to_be_visible()
     fallback.locator("#theme").click()
     expect(fallback.locator("html")).to_have_attribute("data-theme", "dark")
+    fallback.evaluate("Object.defineProperty(navigator,'clipboard',{value:null})")
+    fallback.locator("#copy").click()
+    assert fallback.evaluate("getSelection().toString().includes('showrunner init')")
     print("Storage unavailable and font fallback passed")
     if os.getenv("CHECK_FLOOR") == "1":
         page.locator('a[href="/cutting-floor/"]').click()

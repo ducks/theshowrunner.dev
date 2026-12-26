@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content="{description}" />
+    <link rel="canonical" href="https://theshowrunner.dev{path}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="{title}" />
+    <meta property="og:description" content="{description}" />
+    <meta property="og:url" content="https://theshowrunner.dev{path}" />
+    {image}
+    <link rel="preload" href="/fonts/Cartridge-Bold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      const root = document.documentElement;
+      const themeKey = "showrunner-appearance";
+      let appearance = new URLSearchParams(location.search).get("theme");
+      if (!["light", "dark"].includes(appearance)) {{
+        try {{
+          appearance = localStorage.getItem(themeKey);
+        }} catch {{}}
+      }}
+      root.dataset.theme = appearance === "light" ? "light" : "dark";
+    </script>
+    <link rel="stylesheet" href="/site.css" />
+    <link rel="stylesheet" href="/typography.css" />
+    <script defer src="/site.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="id" href="/" aria-label="Moist home"
+        ><svg
+          width="35"
+          height="26"
+          viewBox="0 0 36 26"
+          stroke="currentColor"
+          stroke-width="3"
+          fill="none"
+        >
+          <path
+            d="M1 7q4-8 8 0t8 0 8 0 9 0M1 13q4-8 8 0t8 0 8 0 9 0M1 19q4-8 8 0t8 0 8 0 9 0"
+          /></svg
+        >Moist</a
+      >
+      <nav>
+        <a href="/shows/"{current}>Shows</a
+        ><a href="/cutting-floor/">The Cutting Floor ↗</a
+        ><button id="theme" aria-label="Switch theme">
+          <svg
+            width="19"
+            height="19"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="1.65"
+            stroke-linecap="round"
+            fill="none"
+            aria-hidden="true"
+          >
+            <g class="sun">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"
+              />
+            </g>
+            <path
+              class="moon"
+              d="M21 14A9.4 9.4 0 0 1 10 3 9.4 9.4 0 1 0 21 14Z"
+            />
+          </svg>
+        </button>
+      </nav>
+    </header>
+
+    {content}
+    <footer>{footer}</footer>
+  </body>
+</html>
